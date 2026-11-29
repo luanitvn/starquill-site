@@ -15,6 +15,8 @@
 }
 
 :root {
+  interpolate-size: allow-keywords;
+
   /* Color tokens (design/design-system/tokens.json) */
   --night-900: #0B0D24;
   --night-800: #14173A;
@@ -47,8 +49,11 @@
   --lavender-12: rgba(169, 155, 255, 0.12);
   --lavender-35: rgba(169, 155, 255, 0.35);
   --lavender-45: rgba(169, 155, 255, 0.45);
+  --lavender-50: rgba(169, 155, 255, 0.50);
   --lavender-55: rgba(169, 155, 255, 0.55);
   --ink-18: rgba(244, 238, 255, 0.18);
+  --ink-35: rgba(244, 238, 255, 0.35);
+  --ink-90: rgba(244, 238, 255, 0.90);
   --status-yes-45: rgba(127, 214, 176, 0.45);
   --status-maybe-45: rgba(245, 181, 107, 0.45);
   --status-no-45: rgba(255, 138, 154, 0.45);
@@ -74,7 +79,8 @@
 
   /* Shadow */
   --glow-gold: 0 0 24px rgba(242, 201, 107, 0.35);
-  --phone-shadow: 0 0 0 2px var(--lavender-55), 0 0 48px var(--lavender-45), 0 32px 72px var(--night-900-90);
+  --phone-shadow: 0 0 0 2px var(--lavender-55), 0 32px 72px var(--night-900-90);
+  --phone-glow: 0 0 48px var(--lavender-45);
 }
 
 *, *::before, *::after {
@@ -160,6 +166,7 @@ a:hover {
   top: -140px;
   left: -120px;
   background: radial-gradient(circle, var(--lavender-35), transparent 70%);
+  animation: drift 38s ease-in-out infinite alternate;
 }
 
 .nebula--sakura-mid {
@@ -168,6 +175,7 @@ a:hover {
   top: 28%;
   right: -160px;
   background: radial-gradient(circle, var(--sakura-25), transparent 70%);
+  animation: drift 46s ease-in-out infinite alternate;
 }
 
 .nebula--lavender-low {
@@ -176,6 +184,7 @@ a:hover {
   bottom: -120px;
   left: 12%;
   background: radial-gradient(circle, var(--lavender-35), transparent 70%);
+  animation: drift 54s ease-in-out infinite alternate;
 }
 
 .starfield {
@@ -183,6 +192,18 @@ a:hover {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.tw-a {
+  animation: twinkle 3.2s ease-in-out -0.8s infinite;
+}
+
+.tw-b {
+  animation: twinkle 4.6s ease-in-out -2.1s infinite;
+}
+
+.tw-c {
+  animation: twinkle 6.4s ease-in-out -3.7s infinite;
 }
 
 .twinkle {
@@ -198,9 +219,58 @@ a:hover {
   animation-delay: 1s;
 }
 
+.shooting-star {
+  position: absolute;
+  width: 140px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, transparent, var(--ink-90), var(--star-gold));
+  transform: rotate(-35deg) scaleX(-1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shooting-star--1 {
+  top: 10%;
+  right: 8%;
+  animation: shoot 9s linear 2s infinite;
+}
+
+.shooting-star--2 {
+  top: 22%;
+  right: 30%;
+  animation: shoot 14s linear 7s infinite;
+}
+
 @keyframes twinkle {
-  0%, 100% { opacity: 0.38; }
-  50% { opacity: 0.95; }
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(3vw, -2vh) scale(1.08); }
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  9% {
+    opacity: 0.9;
+  }
+  12% {
+    opacity: 0;
+    translate: -37vw 26vw;
+  }
+  100% {
+    opacity: 0;
+    translate: -37vw 26vw;
+  }
 }
 
 .page-shell {
@@ -272,6 +342,7 @@ a:hover {
 }
 
 .site-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 40px;
@@ -284,9 +355,28 @@ a:hover {
   transition: color 0.18s ease, background-color 0.18s ease;
 }
 
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 6px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--star-gold);
+  transform-origin: center;
+  scale: 0 1;
+  transition: scale 0.2s ease;
+}
+
 .site-nav a:hover {
   color: var(--ink);
   background: var(--night-800-70);
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  scale: 1 1;
 }
 
 /* Shared typography */
@@ -318,7 +408,8 @@ h1 {
   font-weight: 700;
   line-height: 1.1;
   text-wrap: balance;
-  background: linear-gradient(180deg, var(--ink) 0%, var(--star-gold) 100%);
+  background: linear-gradient(90deg, var(--ink) 0%, var(--star-gold) 50%, var(--ink) 100%);
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -370,6 +461,7 @@ h3 {
 }
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -383,14 +475,46 @@ h3 {
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  transition: translate 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-primary {
+  isolation: isolate;
   background: var(--star-gold);
   color: var(--on-gold);
-  box-shadow: var(--glow-gold);
   cursor: default;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 35%;
+  width: 30%;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 15%, var(--ink-35) 50%, transparent 85%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--glow-gold);
+  z-index: -1;
+  pointer-events: none;
+  animation: btn-halo 2.8s ease-in-out infinite alternate;
+}
+
+.btn-primary:hover {
+  translate: 0 -2px;
+}
+
+.btn-primary:hover::before {
+  animation: btn-sheen 0.8s cubic-bezier(.2, .7, .2, 1) forwards;
 }
 
 .btn-outline {
@@ -400,9 +524,10 @@ h3 {
 }
 
 .btn-outline:hover {
-  color: var(--star-gold);
-  border-color: var(--star-gold);
+  color: var(--ink);
+  border-color: var(--lavender);
   background: var(--night-800-95);
+  translate: 0 -2px;
 }
 
 .play-icon {
@@ -494,6 +619,7 @@ h3 {
   filter: blur(28px);
   pointer-events: none;
   z-index: 0;
+  animation: milky-breathe 12s ease-in-out infinite alternate;
 }
 
 .hero-grid {
@@ -512,6 +638,25 @@ h3 {
 
 .hero-pill {
   margin-bottom: var(--space-6);
+  animation: enter-up 0.7s cubic-bezier(.2, .7, .2, 1) 0.05s both;
+}
+
+.hero-copy h1 {
+  animation:
+    enter-up 0.7s cubic-bezier(.2, .7, .2, 1) 0.15s both,
+    h1-shimmer 8s linear infinite;
+}
+
+.hero-copy .lead {
+  animation: enter-up 0.7s cubic-bezier(.2, .7, .2, 1) 0.3s both;
+}
+
+.hero-copy .actions {
+  animation: enter-up 0.7s cubic-bezier(.2, .7, .2, 1) 0.45s both;
+}
+
+.hero-copy .chip-row {
+  animation: enter-up 0.7s cubic-bezier(.2, .7, .2, 1) 0.6s both;
 }
 
 .hero-stage {
@@ -543,6 +688,10 @@ h3 {
   opacity: 0.94;
   pointer-events: none;
   z-index: 1;
+  will-change: translate, scale, opacity;
+  animation:
+    enter-art 1.2s cubic-bezier(.2, .7, .2, 1) 0.1s both,
+    float-art 8s ease-in-out 5.3s infinite alternate;
 }
 
 .gold-halo {
@@ -593,6 +742,7 @@ h3 {
 .phone {
   position: relative;
   z-index: 2;
+  isolation: isolate;
   width: 280px;
   aspect-ratio: 540 / 1200;
   padding: 8px;
@@ -600,6 +750,17 @@ h3 {
   background: var(--night-900);
   box-shadow: var(--phone-shadow);
   flex-shrink: 0;
+}
+
+.phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--phone-glow);
+  pointer-events: none;
+  z-index: -1;
+  animation: phone-glow 4s ease-in-out infinite alternate;
 }
 
 .phone img {
@@ -614,6 +775,10 @@ h3 {
 .phone--hero {
   width: 260px;
   transform: rotate(5deg);
+  will-change: translate, scale, opacity;
+  animation:
+    enter-pop 0.9s cubic-bezier(.2, .7, .2, 1) 0.35s both,
+    float 6s ease-in-out 1.25s infinite alternate;
 }
 
 .phone--tilt-right {
@@ -747,6 +912,7 @@ h3 {
   transform: rotate(-8deg);
   filter: drop-shadow(0 0 18px var(--star-gold-55)) drop-shadow(0 16px 28px var(--night-900-90));
   pointer-events: none;
+  animation: float-sm 6.2s ease-in-out -0.6s infinite alternate;
 }
 
 /* Floating pills (Meanings, Ask, Journal) */
@@ -779,16 +945,19 @@ h3 {
 .float-pill--upright {
   top: 68px;
   left: 6%;
+  animation: float-sm 5.4s ease-in-out -1.2s infinite alternate;
 }
 
 .float-pill--reversed {
   bottom: 76px;
   right: 4%;
+  animation: float-sm 6.6s ease-in-out -2.8s infinite alternate;
 }
 
 .float-pill--streak {
   bottom: 52px;
   right: 4%;
+  animation: float-sm 5.8s ease-in-out -1.9s infinite alternate;
 }
 
 /* Dual overlapping phones (Ask & spreads) */
@@ -840,6 +1009,18 @@ h3 {
   gap: var(--space-2);
 }
 
+.ask-pills .pill--yes {
+  animation: float-sm 5.2s ease-in-out -0.5s infinite alternate;
+}
+
+.ask-pills .pill--maybe {
+  animation: float-sm 5.8s ease-in-out -1.8s infinite alternate;
+}
+
+.ask-pills .pill--no {
+  animation: float-sm 6.4s ease-in-out -3.1s infinite alternate;
+}
+
 /* 3-card fan SVG behind deck phone */
 .deck-fan {
   position: absolute;
@@ -851,6 +1032,7 @@ h3 {
   transform: translateX(-50%);
   pointer-events: none;
   filter: drop-shadow(0 0 18px var(--star-gold-45));
+  animation: float-sm 7s ease-in-out -0.4s infinite alternate;
 }
 
 /* Privacy cards */
@@ -866,6 +1048,12 @@ h3 {
   border: 1px solid var(--night-600);
   border-radius: var(--radius-lg);
   padding: 28px;
+  transition: translate 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  translate: 0 -4px;
+  border-color: var(--lavender-50);
 }
 
 .card p {
@@ -915,6 +1103,23 @@ h3 {
   border-radius: var(--radius-lg);
   padding: 0;
   overflow: hidden;
+  transition: translate 0.25s ease, border-color 0.25s ease;
+}
+
+.faq-item:hover {
+  translate: 0 -4px;
+  border-color: var(--lavender-50);
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.3s ease, content-visibility 0.3s ease;
+  transition-behavior: allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
 }
 
 .faq-item summary {
@@ -951,10 +1156,11 @@ h3 {
   font-size: 18px;
   font-weight: 700;
   line-height: 1;
+  transition: rotate 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .faq-item[open] summary::after {
-  content: "−";
+  rotate: 45deg;
   border-color: var(--star-gold);
   background: var(--gold-soft);
 }
@@ -1299,6 +1505,11 @@ h3 {
     font-size: 13px;
   }
 
+  .site-nav a::after {
+    left: 6px;
+    right: 6px;
+  }
+
   .btn {
     padding: 0 18px;
     font-size: 15px;
@@ -1349,11 +1560,213 @@ h3 {
   }
 }
 
+/* Hero & interaction keyframes */
+@keyframes milky-breathe {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes enter-pop {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes enter-art {
+  from {
+    opacity: 0;
+    scale: 1.04;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes float {
+  from { translate: 0 0; }
+  to { translate: 0 -10px; }
+}
+
+@keyframes float-art {
+  from { translate: 0 0; }
+  to { translate: 0 -8px; }
+}
+
+@keyframes float-sm {
+  from { translate: 0 0; }
+  to { translate: 0 -6px; }
+}
+
+@keyframes h1-shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+@keyframes phone-glow {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes btn-halo {
+  from {
+    opacity: 0.4;
+    scale: 1;
+  }
+  to {
+    opacity: 0.9;
+    scale: 1.06;
+  }
+}
+
+@keyframes btn-sheen {
+  0% {
+    translate: -120% 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    translate: 120% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    translate: 60px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    translate: -60px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes phone-parallax {
+  from { translate: 0 24px; }
+  to { translate: 0 -24px; }
+}
+
+@keyframes header-scroll {
+  from {
+    background-color: transparent;
+    border-color: transparent;
+  }
+  to {
+    background-color: var(--night-900-85);
+    border-color: var(--night-600);
+  }
+}
+
+/* Scroll-driven animations (progressive enhancement) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header {
+      animation: header-scroll linear both;
+      animation-timeline: scroll();
+      animation-range: 0 120px;
+    }
+
+    .section-header,
+    .feature-copy,
+    .cta-content {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+
+    /* backwards releases translate after reveal so :hover lift works */
+    .card,
+    .faq-item {
+      animation: reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+
+    .card:nth-child(2) {
+      animation-range: entry 10% cover 30%;
+    }
+
+    .card:nth-child(3) {
+      animation-range: entry 15% cover 30%;
+    }
+
+    .feature-stage {
+      animation: reveal-right linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+
+    .feature-row--reverse .feature-stage {
+      animation-name: reveal-left;
+    }
+
+    .feature-stage .phone {
+      animation: phone-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    @media (max-width: 900px) {
+      .feature-stage,
+      .feature-row--reverse .feature-stage {
+        animation-name: reveal;
+      }
+    }
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  details::details-content {
+    transition: none !important;
   }
 }
