@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0D24">
+  <title>Starquill Support</title>
+  <meta name="description" content="Help, frequently asked questions, and support contact for Starquill, a daily tarot journal for Android by JC Studio.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D24'/%3E%3Cpath d='M38 6a26 26 0 1 0 20 38A22 22 0 0 1 38 6z' fill='%23F2C96B'/%3E%3Cpath d='M47 12c-7 4-13 12-17 22l-3 9 6-7c8-6 13-14 14-24z' fill='%23F4EEFF'/%3E%3Cpath d='M27 43l-3 9' stroke='%23F4EEFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M52 30l1.6 3.4L57 35l-3.4 1.6L52 40l-1.6-3.4L47 35l3.4-1.6z' fill='%23F59AB8'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --night-900: #0B0D24;
+      --night-800: #14173A;
+      --night-700: #1E2250;
+      --night-600: #2E3373;
+      --star-gold: #F2C96B;
+      --on-gold: #1A1530;
+      --gold-soft: rgba(242, 201, 107, 0.16);
+      --sakura: #F59AB8;
+      --lavender: #A99BFF;
+      --ink: #F4EEFF;
+      --ink-muted: #A8A3CC;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --glow-gold: 0 0 24px rgba(242, 201, 107, 0.35);
+      --font-display: "Zen Maru Gothic", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-sans: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--night-900);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(560px 280px at 50% -90px, rgba(169, 155, 255, 0.12), transparent 70%),
+        var(--night-900);
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--lavender);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover { color: var(--star-gold); }
+
+    a:focus-visible {
+      outline: 2px solid var(--lavender);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: var(--space-4);
+    }
+
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) 0 var(--space-4);
+      border-bottom: 1px solid var(--night-600);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand:hover { color: var(--star-gold); }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .site-nav a:hover {
+      color: var(--ink);
+      background: var(--night-800);
+      border-color: var(--night-600);
+    }
+
+    .site-nav a[aria-current="page"] {
+      color: var(--star-gold);
+      background: var(--gold-soft);
+      border-color: rgba(242, 201, 107, 0.35);
+    }
+
+    main { padding: var(--space-6) 0; }
+
+    h1 {
+      margin: 0 0 var(--space-3);
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.5vw, 32px);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: var(--space-8) 0 var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--night-600);
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 0 0 var(--space-2);
+      font-family: var(--font-display);
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--star-gold);
+    }
+
+    p { margin: 0 0 var(--space-4); }
+
+    ul, ol {
+      margin: 0 0 var(--space-3);
+      padding-left: 22px;
+    }
+
+    li { margin-bottom: var(--space-2); }
+
+    .contact-card {
+      background: var(--night-800);
+      border: 1px solid var(--night-600);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      margin: var(--space-6) 0;
+    }
+
+    .contact-card p:last-of-type { margin-bottom: var(--space-4); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-6);
+      border-radius: var(--radius-pill);
+      background: var(--star-gold);
+      color: var(--on-gold);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: var(--glow-gold);
+    }
+
+    .btn-primary:hover {
+      color: var(--on-gold);
+      filter: brightness(1.06);
+    }
+
+    .faq-item {
+      background: var(--night-800);
+      border: 1px solid var(--night-600);
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-6);
+      margin-bottom: var(--space-3);
+    }
+
+    .faq-item p:last-child,
+    .faq-item ul:last-child,
+    .faq-item ol:last-child { margin-bottom: 0; }
+
+    .site-footer {
+      margin-top: var(--space-8);
+      padding: var(--space-6) 0 var(--space-8);
+      border-top: 1px solid var(--night-600);
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M38 6a26 26 0 1 0 20 38A22 22 0 0 1 38 6z" fill="#F2C96B"/>
+          <path d="M47 12c-7 4-13 12-17 22l-3 9 6-7c8-6 13-14 14-24z" fill="#F4EEFF"/>
+          <path d="M27 43l-3 9" stroke="#F4EEFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M52 30l1.6 3.4L57 35l-3.4 1.6L52 40l-1.6-3.4L47 35l3.4-1.6z" fill="#F59AB8"/>
+        </svg>
+        <span>Starquill</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html" aria-current="page">Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <h1>Starquill Support</h1>
+        <p>
+          Starquill is a daily tarot journal for Android: one daily card, Yes/No readings, 3-card spreads (Past, Present, Future), a 78-card library, a private on-device journal with moods and streaks, optional daily reminders, and home-screen widgets. Everything stays on your phone with no account. Starquill is for entertainment and self-reflection only.
+        </p>
+
+        <section class="contact-card" id="contact" aria-labelledby="contact-heading">
+          <h3 id="contact-heading">Contact JC Studio</h3>
+          <p>
+            Email <a href="mailto:luan91.official@gmail.com">luan91.official@gmail.com</a>. To help us troubleshoot faster, please include your Starquill version (found in <strong>Settings &gt; Version</strong>), your Android version, and your phone model. Please do not send private journal notes unless needed—describe the problem instead. We usually reply within a few days.
+          </p>
+          <a class="btn-primary" href="mailto:luan91.official@gmail.com?subject=Starquill%20Support">Email Support</a>
+        </section>
+
+        <h2 id="common-questions">Common questions</h2>
+
+        <section class="faq-item">
+          <h3>Where is my journal stored?</h3>
+          <p>
+            Only on your phone, inside Starquill's private app storage. Starquill has no account, no sign-up, and no cloud sync, and it never uploads your questions, reflection notes, or moods. Details: <a href="privacy.html">Privacy Policy</a>.
+          </p>
+        </section>
+
+        <section class="faq-item">
+          <h3>How do I delete an entry or all my data?</h3>
+          <ul>
+            <li><strong>One entry:</strong> open the <strong>Journal</strong> tab, tap the entry you want to remove, scroll to the bottom, and tap <strong>Delete entry</strong>.</li>
+            <li><strong>Everything:</strong> open your phone's <strong>Settings &gt; Apps &gt; Starquill &gt; Storage</strong> and tap <strong>Clear storage</strong>, or simply <strong>uninstall Starquill</strong>. Uninstalling removes all journal entries and settings from your phone.</li>
+          </ul>
+        </section>
+
+        <section class="faq-item">
+          <h3>Why is today's card the same when I reopen Starquill?</h3>
+          <p>
+            Your daily card is fixed for the whole calendar day (generated locally on your phone from your installation seed and today's local date) so you can return to it as you reflect. A new daily card appears after midnight in your local time zone. Whenever you want to draw again, use the <strong>Ask</strong> tab for a Yes/No reading or a 3-card spread.
+          </p>
+        </section>
+
+        <section class="faq-item">
+          <h3>My daily reminder didn't arrive</h3>
+          <ol>
+            <li>In Starquill, open <strong>Settings &gt; Daily reminder</strong> and make sure <strong>Remind me</strong> is switched on.</li>
+            <li>On Android 13 and later, check that notifications are allowed in your phone's <strong>Settings &gt; Apps &gt; Starquill &gt; Notifications</strong>.</li>
+            <li>If you have already revealed today's card, Starquill skips that day's reminder automatically so it doesn't nudge you unnecessarily.</li>
+            <li>Reminders are delivered within a 15-minute window of your chosen time to stay battery-friendly without requiring exact-alarm permission. If your phone has strict battery optimization, allowing Starquill to run in the background can help alarms fire on time.</li>
+          </ol>
+        </section>
+
+        <section class="faq-item">
+          <h3>My home-screen widget isn't updating</h3>
+          <p>
+            Tap the widget to open Starquill and refresh it. Widgets update automatically when you reveal today's card, save an entry, or after midnight local time. If a widget appears stuck after a system update or aggressive battery saver mode, removing the widget from your home screen and adding it again usually fixes it.
+          </p>
+        </section>
+
+        <section class="faq-item">
+          <h3>Can I back up or transfer my journal to a new phone?</h3>
+          <p>
+            Version 1.0 stores your journal only on your device and turns off Android cloud backup to protect your privacy. There is no cloud sync or manual export in version 1.0.
+          </p>
+        </section>
+
+        <section class="faq-item">
+          <h3>Are tarot readings real predictions?</h3>
+          <p>
+            No. Starquill is <strong>for entertainment and self-reflection only</strong>. Card meanings and Yes/No answers are prompts to help you pause and think—they are not predictions and are not advice about health, money, relationships, or legal matters.
+          </p>
+        </section>
+
+        <h2 id="legal">Legal</h2>
+        <p>
+          <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>JC Studio · <a href="mailto:luan91.official@gmail.com">luan91.official@gmail.com</a></span>
+      <span class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

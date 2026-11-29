@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0D24">
+  <title>Starquill — Daily Tarot Journal for Android</title>
+  <meta name="description" content="Starquill is a quiet, private daily tarot journal for Android. Draw a card, write a line, and keep your reflections on your phone.">
+  <link rel="canonical" href="https://luanitvn.github.io/starquill-site/">
+  <meta property="og:title" content="Starquill — Daily Tarot Journal for Android">
+  <meta property="og:description" content="Starquill is a quiet, private daily tarot journal for Android. Draw a card, write a line, and keep your reflections on your phone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luanitvn.github.io/starquill-site/">
+  <meta property="og:image" content="https://luanitvn.github.io/starquill-site/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/zen_maru_gothic_bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="nebula nebula--lavender-top"></div>
+    <div class="nebula nebula--sakura-mid"></div>
+    <div class="nebula nebula--lavender-low"></div>
+    <svg class="starfield" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="84" cy="72" r="1.6" fill="var(--ink)" opacity="0.8"/>
+      <circle cx="196" cy="140" r="1.2" fill="var(--lavender)" opacity="0.72"/>
+      <circle cx="312" cy="54" r="2.1" fill="var(--star-gold)" opacity="0.88" class="twinkle"/>
+      <circle cx="468" cy="186" r="1.4" fill="var(--ink)" opacity="0.65"/>
+      <circle cx="590" cy="88" r="1.8" fill="var(--ink)" opacity="0.78"/>
+      <circle cx="742" cy="48" r="1.5" fill="var(--lavender)" opacity="0.7"/>
+      <circle cx="894" cy="134" r="2.2" fill="var(--star-gold)" opacity="0.85" class="twinkle twinkle--delay"/>
+      <circle cx="1046" cy="74" r="1.4" fill="var(--ink)" opacity="0.74"/>
+      <circle cx="1188" cy="162" r="1.8" fill="var(--lavender)" opacity="0.75"/>
+      <circle cx="1342" cy="64" r="2.0" fill="var(--star-gold)" opacity="0.84" class="twinkle twinkle--slow"/>
+      <circle cx="122" cy="312" r="1.5" fill="var(--ink)" opacity="0.62"/>
+      <circle cx="268" cy="276" r="1.8" fill="var(--lavender)" opacity="0.7"/>
+      <circle cx="420" cy="364" r="1.3" fill="var(--ink)" opacity="0.58"/>
+      <circle cx="662" cy="290" r="2.0" fill="var(--star-gold)" opacity="0.78" class="twinkle"/>
+      <circle cx="826" cy="348" r="1.4" fill="var(--ink)" opacity="0.66"/>
+      <circle cx="990" cy="264" r="1.6" fill="var(--ink)" opacity="0.7"/>
+      <circle cx="1140" cy="336" r="1.9" fill="var(--lavender)" opacity="0.72"/>
+      <circle cx="1310" cy="296" r="1.5" fill="var(--ink)" opacity="0.68"/>
+      <circle cx="76" cy="528" r="1.9" fill="var(--star-gold)" opacity="0.76" class="twinkle twinkle--delay"/>
+      <circle cx="218" cy="486" r="1.3" fill="var(--ink)" opacity="0.6"/>
+      <circle cx="384" cy="564" r="1.6" fill="var(--lavender)" opacity="0.68"/>
+      <circle cx="548" cy="512" r="1.4" fill="var(--ink)" opacity="0.62"/>
+      <circle cx="716" cy="592" r="1.7" fill="var(--ink)" opacity="0.64"/>
+      <circle cx="912" cy="534" r="2.0" fill="var(--star-gold)" opacity="0.8" class="twinkle twinkle--slow"/>
+      <circle cx="1094" cy="576" r="1.4" fill="var(--ink)" opacity="0.66"/>
+      <circle cx="1268" cy="508" r="1.8" fill="var(--lavender)" opacity="0.72"/>
+      <circle cx="1392" cy="584" r="1.4" fill="var(--ink)" opacity="0.64"/>
+      <circle cx="144" cy="744" r="1.6" fill="var(--lavender)" opacity="0.7"/>
+      <circle cx="326" cy="818" r="2.0" fill="var(--star-gold)" opacity="0.82" class="twinkle"/>
+      <circle cx="510" cy="762" r="1.4" fill="var(--ink)" opacity="0.62"/>
+      <circle cx="688" cy="840" r="1.7" fill="var(--ink)" opacity="0.7"/>
+      <circle cx="864" cy="778" r="1.5" fill="var(--lavender)" opacity="0.66"/>
+      <circle cx="1052" cy="832" r="2.1" fill="var(--star-gold)" opacity="0.84" class="twinkle twinkle--delay"/>
+      <circle cx="1224" cy="756" r="1.4" fill="var(--ink)" opacity="0.68"/>
+      <circle cx="1364" cy="824" r="1.7" fill="var(--ink)" opacity="0.72"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <img class="brand-icon" src="assets/icon-192.png" alt="" width="32" height="32">
+          <span class="brand-name">Starquill</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="milky-way" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill pill--gold hero-pill">✦ Daily tarot journal for Android</span>
+            <h1>Draw a card. Write a line. Meet yourself.</h1>
+            <p class="lead">
+              Starquill is a quiet tarot journal under the stars. Flip one card each day, read what it means, and write a line about your day. Everything stays on your phone.
+            </p>
+            <div class="actions">
+              <span id="play-cta" class="btn btn-primary" aria-disabled="true">
+                <svg class="play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M3.5 2.4a.8.8 0 0 1 1.2-.7l9.2 5.6a.8.8 0 0 1 0 1.4l-9.2 5.6a.8.8 0 0 1-1.2-.7V2.4z"/>
+                </svg>
+                <span>Coming soon on Google Play</span>
+              </span>
+              <a class="btn btn-outline" href="#features">See what's inside</a>
+            </div>
+            <div class="chip-row" aria-label="Highlights">
+              <span class="chip">78-card deck</span>
+              <span class="chip">Private journal</span>
+              <span class="chip">Home screen widgets</span>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <div class="gold-halo" aria-hidden="true"></div>
+            <img class="hero-art" src="assets/art/hero.webp" alt="" width="768" height="1376">
+            <div class="phone phone--hero">
+              <img src="assets/shots/01-today.webp" alt="Starquill Today screen showing the daily tarot card ready to reveal" width="540" height="1200">
+            </div>
+            <svg class="sparkle sparkle--hero-1 twinkle" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z" fill="var(--star-gold)"/>
+            </svg>
+            <svg class="sparkle sparkle--hero-2 twinkle twinkle--delay" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="var(--sakura)"/>
+            </svg>
+            <svg class="sparkle sparkle--hero-3 twinkle twinkle--slow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z" fill="var(--lavender)"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Inside Starquill</p>
+            <h2>A small ritual for every day</h2>
+          </div>
+
+          <div class="feature-stack">
+            <article id="daily" class="feature-row">
+              <div class="feature-copy">
+                <p class="eyebrow">Daily card</p>
+                <h2>One card, every day</h2>
+                <p class="body-copy">
+                  Tap to flip today's card, then write one line about how your day feels. A reflection prompt helps you start.
+                </p>
+                <ul class="feature-bullets">
+                  <li>One fixed daily card per calendar day</li>
+                  <li>Current moon phase and a short reflection prompt</li>
+                  <li>Quick mood tags and a private note on your phone</li>
+                </ul>
+              </div>
+              <div class="feature-stage">
+                <div class="gold-halo" aria-hidden="true"></div>
+                <svg class="popout-card" viewBox="0 0 96 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="2" y="2" width="92" height="146" rx="8" fill="var(--night-800)" stroke="var(--star-gold)" stroke-width="2.4"/>
+                  <rect x="8" y="8" width="80" height="134" rx="5" fill="none" stroke="var(--star-gold)" stroke-opacity="0.55" stroke-width="1.2"/>
+                  <circle cx="48" cy="75" r="26" fill="none" stroke="var(--star-gold)" stroke-opacity="0.6" stroke-width="1.2"/>
+                  <path d="M56 61a15 15 0 1 0 0 28 11 11 0 1 1 0-28z" fill="var(--star-gold)"/>
+                  <path d="M48 18l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4zM48 112l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" fill="var(--star-gold)"/>
+                  <circle cx="18" cy="18" r="1.5" fill="var(--star-gold)"/>
+                  <circle cx="78" cy="18" r="1.5" fill="var(--star-gold)"/>
+                  <circle cx="18" cy="132" r="1.5" fill="var(--star-gold)"/>
+                  <circle cx="78" cy="132" r="1.5" fill="var(--star-gold)"/>
+                </svg>
+                <div class="phone phone--tilt-right">
+                  <img src="assets/shots/03-reflect.webp" alt="Starquill Today screen with a reflection prompt and note input" width="540" height="1200" loading="lazy">
+                </div>
+              </div>
+            </article>
+
+            <article id="meanings" class="feature-row feature-row--reverse">
+              <div class="feature-copy">
+                <p class="eyebrow">Card meanings</p>
+                <h2>Upright &amp; reversed</h2>
+                <p class="body-copy">
+                  All 78 cards come with upright and reversed meanings, keywords and a question to reflect on.
+                </p>
+                <ul class="feature-bullets">
+                  <li>Switch between upright and reversed guidance in one tap</li>
+                  <li>Keywords and a quiet prompt for every card</li>
+                  <li>Written for calm, everyday self-reflection</li>
+                </ul>
+              </div>
+              <div class="feature-stage">
+                <span class="pill pill--gold float-pill float-pill--upright" aria-hidden="true">✦ UPRIGHT</span>
+                <div class="phone phone--tilt-left">
+                  <img src="assets/shots/02-meaning.webp" alt="Starquill card meaning screen with upright and reversed keywords" width="540" height="1200" loading="lazy">
+                </div>
+                <span class="pill pill--sakura float-pill float-pill--reversed" aria-hidden="true">REVERSED ✦</span>
+              </div>
+            </article>
+
+            <article id="ask" class="feature-row">
+              <div class="feature-copy">
+                <p class="eyebrow">Ask &amp; spreads</p>
+                <h2>Ask, then draw</h2>
+                <p class="body-copy">
+                  Hold a question in mind and draw one card for a quick Yes / No, or lay out Past, Present &amp; Future. Save any reading to your journal.
+                </p>
+                <ul class="feature-bullets">
+                  <li>One-card Yes, Maybe, or No draws</li>
+                  <li>Three-card Past, Present &amp; Future spreads</li>
+                  <li>Save any reading directly to your private journal</li>
+                </ul>
+              </div>
+              <div class="feature-stage stage-dual">
+                <img class="stage-art stage-art--right stage-art--ask" src="assets/art/onboarding-1.webp" alt="" width="720" height="894" loading="lazy">
+                <div class="ask-pills" aria-hidden="true">
+                  <span class="pill pill--yes">YES</span>
+                  <span class="pill pill--maybe">MAYBE</span>
+                  <span class="pill pill--no">NO</span>
+                </div>
+                <div class="dual-phones">
+                  <div class="phone phone--ask-back">
+                    <img src="assets/shots/04-yesno.webp" alt="Starquill Ask screen showing a one-card Yes or No draw" width="540" height="1200" loading="lazy">
+                  </div>
+                  <div class="phone phone--ask-front">
+                    <img src="assets/shots/05-spread.webp" alt="Starquill Ask screen showing a Past, Present, and Future three-card spread" width="540" height="1200" loading="lazy">
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article id="journal" class="feature-row feature-row--reverse">
+              <div class="feature-copy">
+                <p class="eyebrow">Journal</p>
+                <h2>Your private tarot journal</h2>
+                <p class="body-copy">
+                  A calendar of every card you have drawn, with your notes, moods and streaks. It lives on your device, not in the cloud.
+                </p>
+                <ul class="feature-bullets">
+                  <li>Monthly calendar of daily cards and saved spreads</li>
+                  <li>Track your streak, total readings, and most drawn card alongside daily notes and moods</li>
+                  <li>Stored only on your phone — delete any entry anytime</li>
+                </ul>
+              </div>
+              <div class="feature-stage feature-stage--art-left">
+                <img class="stage-art stage-art--left stage-art--journal" src="assets/art/onboarding-2.webp" alt="" width="720" height="894" loading="lazy">
+                <div class="phone phone--tilt-left">
+                  <img src="assets/shots/06-journal.webp" alt="Starquill Journal screen showing a monthly calendar of drawn cards and streaks" width="540" height="1200" loading="lazy">
+                </div>
+                <span class="pill pill--gold float-pill float-pill--streak" aria-hidden="true">✦ Streaks &amp; stats</span>
+              </div>
+            </article>
+
+            <article id="deck" class="feature-row">
+              <div class="feature-copy">
+                <p class="eyebrow">The deck</p>
+                <h2>The full 78-card deck</h2>
+                <p class="body-copy">
+                  Browse all 22 Major and 56 Minor Arcana, drawn in gold line art.
+                </p>
+                <ul class="feature-bullets">
+                  <li>Filter by Major Arcana, Wands, Cups, Swords, and Pentacles</li>
+                  <li>Tap any card for full upright and reversed meanings, completely offline</li>
+                  <li>See how often you have drawn each card</li>
+                </ul>
+              </div>
+              <div class="feature-stage">
+                <svg class="deck-fan" viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <g transform="translate(88 158) rotate(-18)">
+                    <rect x="-52" y="-82" width="104" height="164" rx="10" fill="var(--night-800)" stroke="var(--star-gold)" stroke-width="2.4"/>
+                    <rect x="-44" y="-74" width="88" height="148" rx="6" fill="none" stroke="var(--star-gold)" stroke-opacity="0.5" stroke-width="1.2"/>
+                    <circle cx="0" cy="0" r="24" fill="none" stroke="var(--star-gold)" stroke-width="1.6"/>
+                    <path d="M0 -34v12M0 22v12M-34 0h12M22 0h12M-24 -24l9 9M15 15l9 9M24 -24l-9 9M-15 15l-9 9" stroke="var(--star-gold)" stroke-width="1.4" stroke-linecap="round"/>
+                  </g>
+                  <g transform="translate(210 124)">
+                    <rect x="-52" y="-82" width="104" height="164" rx="10" fill="var(--night-800)" stroke="var(--star-gold)" stroke-width="2.4"/>
+                    <rect x="-44" y="-74" width="88" height="148" rx="6" fill="none" stroke="var(--star-gold)" stroke-opacity="0.5" stroke-width="1.2"/>
+                    <path d="M10 -20a22 22 0 1 0 0 40 16 16 0 1 1 0-40z" fill="var(--star-gold)"/>
+                    <path d="M0 -54l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="var(--star-gold)"/>
+                    <circle cx="0" cy="46" r="3" fill="var(--star-gold)"/>
+                  </g>
+                  <g transform="translate(332 158) rotate(18)">
+                    <rect x="-52" y="-82" width="104" height="164" rx="10" fill="var(--night-800)" stroke="var(--star-gold)" stroke-width="2.4"/>
+                    <rect x="-44" y="-74" width="88" height="148" rx="6" fill="none" stroke="var(--star-gold)" stroke-opacity="0.5" stroke-width="1.2"/>
+                    <path d="M0 -28l6 18 19 0-15 11 6 18-16-11-16 11 6-18-15-11 19 0z" fill="none" stroke="var(--star-gold)" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="0" cy="44" r="2.5" fill="var(--star-gold)"/>
+                    <circle cx="0" cy="-46" r="2.5" fill="var(--star-gold)"/>
+                  </g>
+                </svg>
+                <div class="phone phone--tilt-right">
+                  <img src="assets/shots/07-cards.webp" alt="Starquill Cards screen browsing the 78-card tarot deck" width="540" height="1200" loading="lazy">
+                </div>
+              </div>
+            </article>
+
+            <article id="widgets" class="feature-row feature-row--reverse">
+              <div class="feature-copy">
+                <p class="eyebrow">Widgets &amp; reminders</p>
+                <h2>Today's card on your home screen</h2>
+                <p class="body-copy">
+                  Three widgets show your daily card, today's meaning and streak, and your week of moons. An optional daily reminder skips itself once you have flipped today's card.
+                </p>
+                <ul class="feature-bullets">
+                  <li>Three home screen widgets in Starquill's night palette</li>
+                  <li>Optional daily reminder at your preferred time</li>
+                  <li>Automatically skips once you have revealed today's card</li>
+                </ul>
+              </div>
+              <div class="feature-stage feature-stage--art-left">
+                <img class="stage-art stage-art--left stage-art--widgets" src="assets/art/onboarding-4.webp" alt="" width="720" height="894" loading="lazy">
+                <div class="phone phone--tilt-left">
+                  <img src="assets/shots/08-widgets.webp" alt="Starquill home screen widgets displaying today's card, streak, and week of moons" width="540" height="1200" loading="lazy">
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="privacy" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Privacy</p>
+            <h2>Private by design</h2>
+            <p class="body-copy">No account, no cloud sync. Your questions and notes stay yours.</p>
+          </div>
+
+          <div class="privacy-grid">
+            <article class="card">
+              <div class="card-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="11" width="14" height="10" rx="2"/>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                </svg>
+              </div>
+              <h3>Stays on your phone</h3>
+              <p>
+                Your journal, notes and moods are stored only on your device. There is no sign-in and no cloud copy, so uninstalling Starquill removes them.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 4v5c0 4.5-3 8.4-7 9-4-.6-7-4.5-7-9V7l7-4z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <h3>No ads in 1.0</h3>
+              <p>
+                Starquill 1.0 shows no ads, has no in-app purchases and does not use the Advertising ID.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19h16"/>
+                  <path d="M7 15v-4"/>
+                  <path d="M12 15V8"/>
+                  <path d="M17 15v-6"/>
+                </svg>
+              </div>
+              <h3>Only basic diagnostics</h3>
+              <p>
+                Crash reports and simple usage counts help fix bugs. They never include your questions, notes or moods.
+              </p>
+            </article>
+          </div>
+
+          <div class="privacy-footer">
+            <a class="privacy-link" href="privacy.html">Read the Privacy Policy</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Are tarot readings real predictions?</summary>
+              <p>
+                No. Starquill is for entertainment and self-reflection only. Card meanings and Yes/No answers are prompts to help you pause and think—they are not predictions and are not advice about health, money, relationships, or legal matters.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Where is my journal stored?</summary>
+              <p>
+                Only on your phone, inside Starquill's private app storage. Starquill has no account, no sign-up, and no cloud sync, and it never uploads your questions, reflection notes, or moods.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Why is today's card the same when I reopen Starquill?</summary>
+              <p>
+                Your daily card is fixed for the whole calendar day so you can return to it as you reflect. A new daily card appears after midnight in your local time zone. Whenever you want to draw again, use the Ask tab for a Yes/No reading or a 3-card spread.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can I back up or transfer my journal to a new phone?</summary>
+              <p>
+                Version 1.0 stores your journal only on your device and turns off Android cloud backup to protect your privacy. There is no cloud sync or manual export in version 1.0.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is Starquill free?</summary>
+              <p>
+                Yes. Starquill 1.0 is free, with no ads and no in-app purchases.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which phones does it run on?</summary>
+              <p>
+                Android 8.0 and newer. There is no iPhone version.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="cta-banner">
+            <img class="cta-art" src="assets/art/onboarding-3.webp" alt="" width="720" height="894" loading="lazy">
+            <div class="cta-scrim" aria-hidden="true"></div>
+            <div class="cta-content">
+              <h2>Your card for today is waiting</h2>
+              <p class="body-copy">Starquill is coming soon to Google Play.</p>
+              <div class="actions">
+                <span id="play-cta-bottom" class="btn btn-primary" aria-disabled="true">
+                  <svg class="play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M3.5 2.4a.8.8 0 0 1 1.2-.7l9.2 5.6a.8.8 0 0 1 0 1.4l-9.2 5.6a.8.8 0 0 1-1.2-.7V2.4z"/>
+                  </svg>
+                  <span>Coming soon on Google Play</span>
+                </span>
+                <a class="btn btn-outline" href="support.html">Contact support</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="container bottom-band">
+      <p class="disclaimer">
+        Starquill is intended for adults aged 18 and older and is provided for entertainment and self-reflection only. Card meanings are not predictions and are not advice about health, money, or legal matters.
+      </p>
+
+      <footer class="site-footer">
+        <span>JC Studio · <a href="mailto:luan91.official@gmail.com">luan91.official@gmail.com</a></span>
+        <span class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="support.html">Support</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
