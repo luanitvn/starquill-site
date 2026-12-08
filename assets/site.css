@@ -482,7 +482,6 @@ h3 {
   isolation: isolate;
   background: var(--star-gold);
   color: var(--on-gold);
-  cursor: default;
 }
 
 .btn-primary::before {
@@ -510,6 +509,7 @@ h3 {
 }
 
 .btn-primary:hover {
+  color: var(--on-gold);
   translate: 0 -2px;
 }
 
